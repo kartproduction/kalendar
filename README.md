@@ -1,78 +1,112 @@
-# Kalendar by Kasign — app
+# Kalendar by Kasign
 
-Offline-first calendar app with 10 designs, portrait and landscape layouts, PNG/PDF export, Nepali (BS) dates, festivals, personal events (including yearly birthdays and anniversaries), a coming-up list, event backup and restore, an AD ↔ BS date converter, event colors, a full-year view, a Nepali (BS) month view, reminder notifications and a home-screen widget (Android app), online calendar data updates, update and backup notices, and customization. One web app, also packaged as an Android app with Capacitor.
+A minimalist, offline-first calendar with Gregorian (AD) and Nepali Bikram Sambat (BS) dates, 10 original visual plates, events, and whole-month print / PNG export.
 
-- **Web app:** https://kartproduction.github.io/kalendar/
-- **Android app:** download from https://kartproduction.github.io/kalendarbykasign/download.html (files are published in [Releases](https://github.com/kartproduction/kalendar/releases))
-- **Website source:** https://github.com/kartproduction/kalendarbykasign
+**Website and downloads:** https://kartproduction.github.io/kalendarbykasign/
+**Android APK:** see the [latest release](https://github.com/kartproduction/kalendar/releases/latest)
 
-> **View-only source.** This repository is public so you can see how the app was made. The code, designs, photos and branding are **not** free to copy, host or reuse. See [LICENSE](LICENSE).
+> **View-only source.** This repository is public so you can see how the app was made and learn from it. The code is **not** free to copy, host, or reuse. See [License](#license).
 
-## Folder structure (keep files in these places)
+---
+
+## Features
+
+- AD + BS dates side by side (or AD only, or BS only), in English and नेपाली
+- 10 Kasign visual plates: plain, scenic photo, photo with quote, Nepali (AD + BS), and two notes layouts
+- Month view and year grid, week starting Sunday or Monday
+- Festivals and public holidays (Nepal 2083 BS and U.S. federal holidays) plus your own events
+- Tools: AD ↔ BS converter, days-between calculator, event and festival search
+- Export: whole-month print / save as PDF, PNG of the active plate (9:16 or 16:9), calendar file (.ics), JSON backup and restore
+- Light and dark mode
+- Works offline after the first load (on the web), and as an Android app
+
+## One file, two places
+
+The whole app is a single `index.html`. It checks where it is running:
+
+| Where | What you see |
+|---|---|
+| Website | Everything: Mobile Demo, Windows Demo, Downloads & Plates, Calendar, Tools, Credits |
+| Android app, Windows launcher, installed web app | Only the calendar, Tools, Designs and Credits. Demos and download cards are hidden. The Credits tab has an "Updates" link to the website. |
+
+The same `index.html` is kept in two repositories:
+
+| Repository | Purpose |
+|---|---|
+| `kalendarbykasign` | The website (GitHub Pages) |
+| `kalendar` (this one) | The Android app source, the APK build, and the releases |
+
+When the app changes, upload the same `index.html` to **both** repositories.
+
+## Project structure
 
 ```
 kalendar/
-├── www/                      the app
-│   ├── index.html            the whole app page  (replace this to update the app)
-│   ├── assets/images/        your photos: 03.jpg ... 10.jpg
-│   ├── icons/, sw.js, manifest.webmanifest
-├── .github/workflows/
-│   ├── build-apk.yml         builds the signed Android APK (Actions > Build APK)
-│   └── pages.yml             publishes www/ as the web app
-├── scripts/                  build helper scripts
+├── www/                  # the app: index.html (and assets)
+├── scripts/              # build helper scripts
+├── .github/workflows/    # GitHub Actions (APK build)
 ├── capacitor.config.json
 ├── package.json
 ├── LICENSE
 └── README.md
 ```
 
-Files placed outside these folders (for example an `index.html` in the repo root) are ignored by the build.
+## Data
 
-## Update the app
+- `BSD` holds the BS month lengths for 1978–2088 BS. 2083 BS matches published calendars. 1978–2082 BS come from public converter tables and are checked for consistency (every Nepali New Year falls on 13, 14 or 15 April). 2084 BS onward is projected until the official calendar is published.
+- `FEST` is the festival list, stored as `[start, end, name]` in AD dates. 2083 BS festival dates come from the Government of Nepal holiday notice as reproduced by public sources, plus nepcalendar.com for Tihar. Tithi, Purnima and Aunsi are calculated and approximate.
+- The app also reads `data/calendar-data.json` from the website when online, so dates can be corrected without a new APK.
+- `DESIGNS` / `KASIGN_PLATES` hold the plate names, colors, fonts and quotes.
 
-1. Replace `www/index.html` (open the `www` folder first, then **Add file > Upload files**).
-2. Add photos to `www/assets/images/` as `03.jpg` ... `10.jpg` (lowercase `.jpg`).
-3. Open **Actions > Build APK > Run workflow**. The new APK appears in Releases, and the web app updates by itself.
-4. Check the line "App build: build-N-xxxxxxx" at the bottom of the app page to confirm which build you are running.
+Found a wrong date? [Report it](https://github.com/kartproduction/kalendar/issues/new?title=Wrong+date+report).
 
-## Data you can edit in `www/index.html`
+## Build notes (for the maintainer)
 
-- `DESIGNS`: names, colors, fonts, quotes, art type and collection for each design.
-- `BSD`: BS month lengths for 2082–2088. 2083 matches published calendars; other years come from public tables and are not independently verified. Anchor: Baisakh 1, 2083 = 14 Apr 2026.
-- `FEST`: festival list as `[start, end, name]` in AD dates.
+### Update the app
 
-## App icon
+1. Replace `www/index.html` with the new `index.html`.
+2. Open **Actions → Build APK → Run workflow**.
+3. After a few minutes the APK appears under [Releases](https://github.com/kartproduction/kalendar/releases). The website's "Download Android APK" button links to `releases/latest`, so it always opens the newest release.
+4. Upload the same `index.html` to the `kalendarbykasign` repository so the website matches.
 
-The build has the Kalendar icon built in, so the app never keeps the default icon. In the build log, the step "Put the app icon into the Android project" prints the icon it used, and a later step prints "ICON OK" when the finished APK contains it.
+This is a debug-signed build for testing. Each run may use a new debug key, so a newer build may not install over an older one (uninstall first). For updates that install over the top, use the signed release below.
 
-To use your own logo, create a top-level `assets` folder and add `icon-only.png` (1024×1024). Optional: `icon-foreground.png` (your logo on a transparent background, kept inside the middle 60% so Android's round mask does not cut it) and `icon-background.png` (a plain color or gradient). Without a foreground file, the build makes one from `icon-only.png`. Also replace `www/icons/icon-192.png` and `icon-512.png` for the web app.
+### Local setup
 
-## Festival data
+```
+npm install @capacitor/core @capacitor/android @capacitor/filesystem @capacitor/share
+npm install -D @capacitor/cli
+npx cap add android
+npm run sync
+```
 
-Festival and public-holiday entries (`FEST` in `www/index.html`) follow the Ministry of Home Affairs public holiday notice for 2083 BS, plus well-known festivals. Eid al-Fitr, Eid al-Adha, Bhoto Jatra, Saruwa Pawani, Muhammad Jayanti and Guru Nanak Jayanti are announced later, so they are not listed. When the notice for 2084 BS is published, add its dates to `FEST`. Purnima, Aunsi and Ekadashi are calculated, so they can be off by a day. Nepali BS dates for 2083 match published calendars. The other years come from public tables and are not independently checked.
+Then open `android/` in Android Studio, or run `npm run apk:debug`. The APK is created in `android/app/build/outputs/apk/debug/`. Test on a real phone.
 
-## Calendar data updates online
+### Signed release APK
 
-The Nepali month lengths (BS) and the festival list live in `data/calendar-data.json` in the **website** repository. The app has a copy built in, checks the website when it is online (at most every 12 hours), and offers a **Refresh** button when the file is newer and valid. See `data/README.md` in the website repo for how to update it, and run `scripts/check-calendar-data.py` before you publish a change.
+1. Create a keystore once and back it up somewhere safe outside GitHub: `keytool -genkey -v -keystore release.jks -alias kalendar -keyalg RSA -keysize 2048 -validity 10000`
+2. In GitHub **Settings → Secrets and variables → Actions**, add `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD`, and `KEY_ALIAS`.
+3. Tag and push: `git tag v1.0.0 && git push origin v1.0.0`. The signed APK is attached to the release.
 
-## Home-screen widget (Android)
+Never commit the keystore or passwords. Use the same key for every update.
 
-Long-press the home screen, choose Widgets, and add **Kalendar**. It shows today's BS date, the AD date and the next festival. The app sends the next 120 days to the widget each time it opens, so open the app once after installing. The build adds the widget automatically; if it ever fails to compile, the build retries without it and the log says "WIDGET WARNING".
+### Notes
 
-## Testing, accessibility and housekeeping
+- The page loads Tailwind CSS and Google Fonts from the internet. With no connection the app may look unstyled; test it once with airplane mode on.
+- Print may not work inside the Android app. Use PNG export or print from a browser.
+- If a build fails, check the current Capacitor Android docs, because Capacitor, Gradle and Java requirements change over time.
 
-The `docs` folder has: `TESTING.md` (real-phone checklist; use **About > Run self-check** in the app), `ACCESSIBILITY.md`, `CLEANUP.md` (which loose files to delete), `SIGNING-KEY.md` (keep your key safe), `RIGHTS-CHECKLIST.md` (photos, quotes, fonts) and `THIRD-PARTY-NOTICES.md`.
+## Contributing
 
-## Notices in the Android app
+Bug reports and suggestions are welcome through [Issues](https://github.com/kartproduction/kalendar/issues). Pull requests are accepted for review, but the owner decides what gets merged. By submitting a contribution, you agree it may be used in this project under the same license.
 
-- **New version:** the app asks GitHub for the newest release number when it opens, at most every six hours, and shows an "Update" notice if a newer APK exists. It needs the "App build" stamp that **Build APK** adds.
-- **Backup nudge:** every 30 days, if you have events and have not exported a backup, the app suggests it.
+## License
 
-## Signed release (updates that install over the old app)
+Copyright (c) 2026 kartproduction. All rights reserved.
 
-1. Create a keystore once and back it up: `keytool -genkey -v -keystore release.jks -alias kalendar -keyalg RSA -keysize 2048 -validity 10000`
-2. In GitHub **Settings > Secrets and variables > Actions**, add `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD` and `KEY_ALIAS`.
-3. Run **Build APK**. Never commit the keystore or passwords, and use the same key for every update.
+The source code is visible for **viewing and learning only**. You may not copy, host, redistribute, modify for your own use, or build derivative products from it without written permission. See [LICENSE](LICENSE) for the full terms.
+
+Third-party components (such as Capacitor, Tailwind CSS and any fonts) keep their own licenses. Photos, fonts and quotes used in the designs have their own rights and are not covered by any permission to reuse this code.
 
 ## Contact
 
