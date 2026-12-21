@@ -15,6 +15,7 @@ A minimalist, offline-first calendar with Gregorian (AD) and Nepali Bikram Samba
 - 10 Kasign visual plates: plain, scenic photo, photo with quote, Nepali (AD + BS), and two notes layouts
 - Month view and year grid, week starting Sunday or Monday
 - Festivals and public holidays (Nepal 2083 BS and U.S. federal holidays) plus your own events
+- Tithi and Panchang: tithi on every day, Ekadashi (with its name), Purnima, Aunsi, Pradosh, Sankashti Chaturthi and Masik Shivaratri, nakshatra, lunar month, and a month table. Calculated for Kathmandu at sunrise (approximate)
 - Tools: AD ↔ BS converter, days-between calculator, event and festival search
 - Export: whole-month print / save as PDF, PNG of the active plate (9:16 or 16:9), calendar file (.ics), JSON backup and restore
 - Light and dark mode

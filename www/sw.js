@@ -1,6 +1,6 @@
 // Simple offline cache: app shell first, then anything fetched from this site.
-const C="kalendar-v1",SHELL=["./","index.html","js/jspdf.umd.min.js","manifest.webmanifest","icons/icon-192.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL).catch(()=>{})));self.skipWaiting()});
+const C="kalendar-v2",SHELL=["./","index.html","js/jspdf.umd.min.js","manifest.webmanifest","icons/icon-192.png"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;
