@@ -6,6 +6,7 @@ npm install --no-audit --no-fund @capacitor/core @capacitor/android @capacitor/f
 npm install -D --no-audit --no-fund @capacitor/cli
 [ -d android ] || npx cap add android
 npm run copy:deps
+bash scripts/build-css.sh
 
 # Stamp the page so the app shows which build it is (bottom of the page).
 BUILD="build-${GITHUB_RUN_NUMBER:-local}-$(git rev-parse --short HEAD 2>/dev/null || echo na)"
