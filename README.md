@@ -16,6 +16,10 @@ A minimalist, offline-first calendar with Gregorian (AD) and Nepali Bikram Samba
 - Month view and year grid, week starting Sunday or Monday
 - Festivals and public holidays (Nepal 2083 BS and U.S. federal holidays) plus your own events
 - Tithi and Panchang: tithi on every day, Ekadashi (with its name), Purnima, Aunsi, Pradosh, Sankashti Chaturthi and Masik Shivaratri, nakshatra, lunar month, and a month table. Calculated for Kathmandu at sunrise (approximate)
+- Offline: the app bundles its own styles (`www/css/tailwind.css`) and fonts. After you change classes in `www/index.html`, run `bash scripts/build-css.sh` (the APK workflow does it for you).
+- Reminders (Android app): a notification the evening before Ekadashi, Purnima and Aunsi, at a time you choose.
+- Home-screen widget shows today's tithi. A place setting (Kathmandu by default, plus other Nepal, India and world cities or your own coordinates) controls sunrise and tithi times.
+- Print and PDF add a second page with the month's tithi list. Export .ICS can add Ekadashi, Purnima and Aunsi as all-day events.
 - Tools: AD ↔ BS converter, days-between calculator, event and festival search
 - Export: whole-month print / save as PDF, PNG of the active plate (9:16 or 16:9), calendar file (.ics), JSON backup and restore
 - Light and dark mode
