@@ -32,6 +32,8 @@ jobs:
           npm ls --depth=0 | grep -i capacitor || true
           mkdir -p www/js
           cp node_modules/jspdf/dist/jspdf.umd.min.js www/js/jspdf.umd.min.js
+      - name: Build offline styles
+        run: bash scripts/build-css.sh
       - name: Stamp the page with the build number
         run: |
           B="build-${{ github.run_number }}-${GITHUB_SHA::7}"
